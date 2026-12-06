@@ -141,15 +141,19 @@ export default function DashboardLayout({ kind }) {
 
   useEffect(() => {
     let alive = true;
-    if (user) {
-      listFor(user.email)
-        .then((list) => alive && setUnread(unreadCount(appliedReadState(list))))
-        .catch(() => {});
+    if (!ready || !user) {
+      return () => {
+        alive = false;
+      };
     }
+
+    listFor(user.email)
+      .then((list) => alive && setUnread(unreadCount(appliedReadState(list))))
+      .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [user, location.pathname]);
+  }, [ready, user, location.pathname]);
 
   useEffect(() => {
     setMobileOpen(false);

@@ -31,8 +31,8 @@ export default function Footer() {
             <p className="mt-4 text-[13.5px] font-medium text-white/70">{BUSINESS.tagline}</p>
             <p className="mt-1 text-[13.5px] font-semibold text-brand-light">{BUSINESS.slogan}</p>
             <p className="mt-5 max-w-sm text-[13.5px] leading-relaxed text-white/50">
-              International shipping from Nigeria to the UK, USA, Canada and over 220 countries,
-              with convenient drop-off locations in Abuja and Lagos.
+              Express shipping from Nigeria reaches the UK, USA, Canada and over 220 countries,
+              with convenient drop-off locations in Abuja and Lagos. Cargo routes vary by service.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={BUSINESS.instagramLink} target="_blank" rel="noreferrer" className="btn-ghost-light btn-sm">

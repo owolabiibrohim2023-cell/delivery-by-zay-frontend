@@ -23,6 +23,7 @@ export default function ServiceDetail({
   benefits = [],
   process = [],
   extraPhotos = [],
+  cargoComparison = false,
 }) {
   return (
     <>
@@ -71,6 +72,44 @@ export default function ServiceDetail({
                 ))}
               </div>
             </Reveal>
+          </div>
+        </Section>
+      )}
+
+      {cargoComparison && (
+        <Section className="bg-mist pt-0">
+          <div className="shell">
+            <Reveal>
+              <span className="eyebrow">Air &amp; Sea Cargo</span>
+              <h2 className="h-display mt-4 text-3xl md:text-[44px]">
+                Understanding Our Air &amp; Sea Cargo Services
+              </h2>
+              <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-ink/60">
+                Our Air and Sea Cargo services provide reliable shipping solutions for individuals and businesses moving goods internationally. Air Cargo is suitable for customers who need a faster shipping option, while Sea Cargo is ideal for larger shipments where a longer transit time is acceptable.
+              </p>
+            </Reveal>
+
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              <Reveal>
+                <div className="card h-full border-t-4 border-brand p-7">
+                  <span className="eyebrow">Air Cargo</span>
+                  <ul className="mt-5 space-y-3 text-[14px] leading-relaxed text-ink/65">
+                    <li><strong className="text-ink">Estimated delivery:</strong> Typically 10–15 business days.</li>
+                    <li><strong className="text-ink">Tracking ID:</strong> Provided for every shipment.</li>
+                    <li><strong className="text-ink">Destinations:</strong> UK, USA, Canada, Europe and selected African countries.</li>
+                  </ul>
+                </div>
+              </Reveal>
+              <Reveal delay={0.06}>
+                <div className="card h-full border-t-4 border-ink p-7">
+                  <span className="eyebrow">Sea Cargo</span>
+                  <ul className="mt-5 space-y-3 text-[14px] leading-relaxed text-ink/65">
+                    <li><strong className="text-ink">Estimated delivery:</strong> Typically 6–8 weeks after departure.</li>
+                    <li><strong className="text-ink">Current destination:</strong> United Kingdom only.</li>
+                  </ul>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </Section>
       )}

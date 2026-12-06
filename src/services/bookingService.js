@@ -6,20 +6,74 @@
 // ============================================================
 
 import { apiRequest, USE_MOCK, MOCK_MODE_NOTE } from './api.js';
+import { readSession } from './authService.js';
 import { MOCK_BOOKINGS } from '../data/mock/mockData.js';
 import { devStore } from '../data/mock/devStore.js';
 import { generateRef } from '../utils/format.js';
 
 export async function create(payload) {
   if (!USE_MOCK) {
-    // The API expects snake_case tracking_mode.
+    const sender = payload.sender || {};
+    const receiver = payload.receiver || {};
+    const pkg = payload.pkg || {};
+    const weight = Number(pkg.weight);
+    const quantity = Number(pkg.quantity || 1);
+
+    if (!Number.isFinite(weight) || weight <= 0) {
+      throw new Error('Weight must be a positive number.');
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      throw new Error('Quantity must be a whole number of at least 1.');
+    }
+
+    const bookingPayload = {
+      sender: {
+        full_name: sender.full_name || sender.fullName || sender.name || '',
+        email: sender.email || '',
+        phone: sender.phone || '',
+        pickup_address:
+          sender.pickup_address || sender.pickupAddress || '',
+        state: sender.state || '',
+        country: sender.country || 'Nigeria',
+      },
+
+      receiver: {
+        full_name: receiver.full_name || receiver.fullName || receiver.name || '',
+        phone: receiver.phone || '',
+        address: receiver.address || '',
+        city: receiver.city || '',
+        country: receiver.country || '',
+      },
+
+      pkg: {
+        type: pkg.type || '',
+        category: pkg.category || '',
+        description: pkg.description || '',
+        weight,
+        quantity,
+        dimensions: pkg.dimensions || '',
+        method: pkg.method || '',
+        deliveryOption:
+          pkg.deliveryOption || pkg.delivery_option || '',
+      },
+
+      tracking_mode:
+        payload.tracking_mode || payload.trackingMode || 'in_transit',
+    };
+
+    const session = readSession();
+
     return apiRequest('/api/bookings', {
       method: 'POST',
-      body: { ...payload, tracking_mode: payload.trackingMode || 'in_transit' },
+      body: bookingPayload,
+      token: session?.token,
     });
   }
-  // --- development mock ---
-  await new Promise((r) => setTimeout(r, 700));
+
+  // Development mock
+  await new Promise((resolve) => setTimeout(resolve, 700));
+
   const booking = {
     id: `b-${Date.now().toString(36)}`,
     reference: generateRef('D3Z'),
@@ -28,12 +82,13 @@ export async function create(payload) {
     customerEmail: payload.sender?.email || '',
     sender: payload.sender,
     receiver: payload.receiver,
-    pkg: payload.pkg,
+    pkg: payload.pkg || payload.package,
     trackingMode: payload.trackingMode || 'in_transit',
     source: 'dev',
     demo: true,
     note: MOCK_MODE_NOTE,
   };
+
   devStore.push('bookings', booking);
   return booking;
 }

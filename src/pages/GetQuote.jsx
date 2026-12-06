@@ -10,17 +10,22 @@ import { DemoBanner, ErrorState } from '../components/States.jsx';
 import * as quoteService from '../services/quoteService.js';
 import { BUSINESS } from '../data/media.js';
 import { COUNTRIES } from '../data/countries.js';
-import { AIR_CARGO_DESTINATIONS, SEA_CARGO_DESTINATIONS, EXPRESS_DESTINATIONS } from '../data/destinations.js';
+import { AIR_CARGO_DESTINATIONS, SEA_CARGO_DESTINATIONS } from '../data/destinations.js';
 import { isEmail, isPhone, required } from '../utils/format.js';
 import { USE_MOCK, MOCK_MODE_NOTE } from '../services/api.js';
 
 const SERVICE_TYPES = [
-  { value: 'Express', label: 'Express' },
+  { value: 'Express', label: 'Express Shipping' },
   { value: 'Air Cargo', label: 'Air Cargo' },
   { value: 'Sea Cargo', label: 'Sea Cargo' },
 ];
 
-const EXPRESS_CARRIERS = ['DHL', 'UPS', 'Aramex', 'FedEx'];
+const EXPRESS_CARRIERS = [
+  { value: 'DHL Express', label: 'DHL Express – 2–5 business days' },
+  { value: 'UPS', label: 'UPS – 5–8 business days' },
+  { value: 'Aramex', label: 'Aramex – 5–8 business days' },
+  { value: 'FedEx', label: 'FedEx – 7–10 business days' },
+];
 
 const SENDER_LOCATIONS = [
   { value: 'Abuja', label: 'Abuja' },
@@ -35,7 +40,8 @@ const SEA_OPTIONS = SEA_CARGO_DESTINATIONS.map((d) => ({ value: d, label: d }));
    quote service types. Air & Sea Cargo → Air Cargo (customer can switch). */
 function serviceFromQuery(param) {
   const p = (param || '').toLowerCase();
-  if (p.includes('air') || p.includes('sea') || p.includes('cargo')) return 'Air Cargo';
+  if ((p.includes('sea') || p.includes('ocean')) && !p.includes('air')) return 'Sea Cargo';
+  if (p.includes('air') || p.includes('cargo')) return 'Air Cargo';
   return 'Express';
 }
 
@@ -85,7 +91,9 @@ export default function GetQuote() {
       `Phone: ${form.phone || '—'}`,
       `Email: ${form.email || '—'}`,
       `Service type: ${form.service}`,
-      form.service === 'Express' && form.carrier ? `Preferred carrier: ${form.carrier}` : '',
+      form.service === 'Express' && form.carrier
+        ? `Preferred carrier: ${EXPRESS_CARRIERS.find((c) => c.value === form.carrier)?.label || form.carrier}`
+        : '',
       `Sender location: ${form.senderLocation}, Nigeria`,
       `Receiver location: ${form.destination}`,
       `Weight: ${form.weight} kg`,
@@ -108,7 +116,10 @@ export default function GetQuote() {
     if (hasPhone && !isPhone(form.phone)) errs.phone = 'That phone number does not look valid.';
     if (!required(form.senderLocation)) errs.senderLocation = 'Select where you are sending from.';
     if (!required(form.destination)) errs.destination = 'Select the receiver location.';
+    if (form.service === 'Express' && !required(form.carrier)) errs.carrier = 'Select a preferred courier.';
     if (!required(form.weight) || Number(form.weight) <= 0) errs.weight = 'Approximate weight in KG is required.';
+    if (form.service === 'Air Cargo' && !AIR_CARGO_DESTINATIONS.includes(form.destination)) errs.destination = 'Select one of the available Air Cargo destinations.';
+    if (form.service === 'Sea Cargo' && form.destination !== 'United Kingdom') errs.destination = 'Sea Cargo is currently available to the United Kingdom only.';
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
@@ -126,11 +137,20 @@ export default function GetQuote() {
           phone: form.phone || null,
           origin: `${form.senderLocation}, Nigeria`,
           destination: form.destination,
-          packageType: null,
+          packageType: form.service,
           weight: Number(form.weight),
           dimensions: null,
-          preference: form.service === 'Express' && form.carrier ? `Express — ${form.carrier}` : form.service,
-          notes: form.notes || null,
+          preference:
+            form.service === 'Express'
+              ? `Express — ${EXPRESS_CARRIERS.find((c) => c.value === form.carrier)?.label || form.carrier}`
+              : form.service === 'Air Cargo'
+                ? 'Air Cargo — 10–15 business days — Tracking ID provided'
+                : 'Sea Cargo — 6–8 weeks after departure — United Kingdom only',
+          notes: [
+            form.notes || '',
+            form.service === 'Express' ? 'Express coverage: over 220 countries worldwide.' : '',
+            form.service === 'Air Cargo' ? 'Tracking ID provided for every Air Cargo shipment.' : '',
+          ].filter(Boolean).join('\n') || null,
         });
       }
 
@@ -210,14 +230,26 @@ export default function GetQuote() {
                     </Field>
 
                     {form.service === 'Express' && (
-                      <Field label="Preferred carrier" hint="Transit times differ by carrier — see Express Shipping.">
+                      <Field label="Preferred carrier" required error={errors.carrier} hint="Express Shipping: over 220 countries worldwide.">
                         <Select
                           value={form.carrier}
                           onChange={set('carrier')}
-                          placeholder="Any carrier"
-                          options={EXPRESS_CARRIERS.map((c) => ({ value: c, label: c }))}
+                          placeholder="Select a courier"
+                          options={EXPRESS_CARRIERS}
+                          invalid={!!errors.carrier}
                         />
                       </Field>
+                    )}
+
+                    {form.service === 'Air Cargo' && (
+                      <div className="sm:col-span-2 rounded-xl border border-brand/30 bg-brand/10 px-5 py-4 text-[13px] leading-relaxed">
+                        <strong>Air Cargo:</strong> Estimated delivery 10–15 business days. Tracking ID provided for every shipment.
+                      </div>
+                    )}
+                    {form.service === 'Sea Cargo' && (
+                      <div className="sm:col-span-2 rounded-xl border border-ink/10 bg-mist px-5 py-4 text-[13px] leading-relaxed">
+                        <strong>Sea Cargo:</strong> Estimated delivery 6–8 weeks after departure. United Kingdom is the only available destination.
+                      </div>
                     )}
 
                     <Field label="Phone" error={errors.phone} hint="Phone and/or email — at least one.">
@@ -234,7 +266,7 @@ export default function GetQuote() {
                       label="Receiver location"
                       required
                       error={errors.destination}
-                      hint={form.service === 'Air Cargo' ? 'Air cargo reaches the destinations listed.' : form.service === 'Sea Cargo' ? 'Sea cargo currently serves the UK.' : 'Express reaches 220+ countries and territories.'}
+                      hint={form.service === 'Air Cargo' ? 'Air cargo reaches the destinations listed.' : form.service === 'Sea Cargo' ? 'Sea cargo currently serves the UK only.' : 'Express Shipping reaches 220+ countries and territories.'}
                     >
                       <Select
                         key={form.service}

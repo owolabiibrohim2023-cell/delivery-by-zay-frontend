@@ -8,20 +8,28 @@ import { formatDateTime } from '../../utils/format.js';
 
 export default function Notifications() {
   usePageTitle('Notifications');
-  const { user } = useAuth();
+  const { user, ready } = useAuth();
   const [items, setItems] = useState(null);
 
   useEffect(() => {
     let alive = true;
-    listFor(user?.email)
+    if (!ready || !user) {
+      setItems(null);
+      return () => {
+        alive = false;
+      };
+    }
+
+    setItems(null);
+    listFor(user.email)
       .then((list) => alive && setItems(appliedReadState(list)))
       .catch(() => alive && setItems([]));
     return () => {
       alive = false;
     };
-  }, [user]);
+  }, [ready, user]);
 
-  if (!items) return <LoadingState label="Loading notifications" />;
+  if (!ready || !items) return <LoadingState label="Loading notifications" />;
 
   const markAll = async () => {
     await Promise.all(items.filter((n) => !n.read).map((n) => markRead(n.id)));

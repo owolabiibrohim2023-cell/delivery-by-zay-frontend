@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
 import * as authService from '../services/authService.js';
-import { USE_MOCK, MOCK_MODE_NOTE } from '../services/api.js';
+import { AUTH_EXPIRED_EVENT, USE_MOCK, MOCK_MODE_NOTE } from '../services/api.js';
 
 const AuthContext = createContext(null);
 
@@ -14,6 +14,18 @@ export function AuthProvider({ children }) {
       .then((u) => setUser(u))
       .catch(() => setUser(null))
       .finally(() => setReady(true));
+  }, []);
+
+  useEffect(() => {
+    const handleExpiredSession = () => {
+      authService.logout();
+      setUser(null);
+    };
+
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleExpiredSession);
+    return () => {
+      window.removeEventListener(AUTH_EXPIRED_EVENT, handleExpiredSession);
+    };
   }, []);
 
   const login = useCallback(async (credentials) => {

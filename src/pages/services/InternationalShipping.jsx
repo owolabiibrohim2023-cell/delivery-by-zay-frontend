@@ -18,7 +18,7 @@ export default function InternationalShipping() {
         height: 1044,
       }}
       facts={[
-        { label: 'Coverage', value: '220+ countries and territories', note: 'Available through our partner network — see the Destinations page.' },
+        { label: 'Express coverage', value: '220+ countries and territories', note: 'Available through our international express courier partners.' },
         { label: 'Delivery options', value: 'Doorstep delivery or warehouse pickup' },
         { label: 'Sending from', value: 'Abuja and Lagos drop-off points' },
         { label: 'Tracking', value: 'Tracking number on every shipment' },

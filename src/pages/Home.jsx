@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   Globe,
   Mail,
   MapPin,
@@ -10,11 +9,9 @@ import {
   Navigation,
   PackageSearch,
   Phone,
-  Plane,
   ShieldCheck,
   SlidersHorizontal,
   Star,
-  Zap,
 } from 'lucide-react';
 import usePageTitle from '../hooks/usePageTitle.js';
 import Section, { SectionHeading } from '../components/Section.jsx';
@@ -22,38 +19,13 @@ import Reveal from '../components/Reveal.jsx';
 import Button from '../components/Button.jsx';
 import Photo from '../components/Photo.jsx';
 import Gallery from '../components/Gallery.jsx';
+import ServiceCardHighlights from '../components/ServiceCardHighlights.jsx';
 import { BUSINESS, mapsUrl } from '../data/media.js';
 import { AIR_CARGO_DESTINATIONS } from '../data/destinations.js';
+import { SERVICES } from '../data/services.js';
 import { REVIEWS, REVIEWS_SUMMARY, GOOGLE_LISTING_URL } from '../data/reviews.js';
 
 /* ------------------------------------------------------------------ data */
-
-const SERVICES = [
-  {
-    id: 'international-shipping',
-    title: 'International Shipping',
-    body: 'Door-to-door delivery and warehouse pickup options for parcels and packages from Nigeria to destinations worldwide.',
-    icon: Globe,
-  },
-  {
-    id: 'express-shipping',
-    title: 'Express Shipping',
-    body: 'Fast-priority international delivery for customers who need their packages shipped urgently.',
-    icon: Zap,
-  },
-  {
-    id: 'air-sea-cargo',
-    title: 'Air & Sea Cargo',
-    body: 'International cargo solutions for larger shipments, bulk goods and consolidated consignments.',
-    icon: Plane,
-  },
-  {
-    id: 'secure-handling',
-    title: 'Secure Package Handling',
-    body: 'Careful, professional handling with proper documentation at every stage of the journey.',
-    icon: ShieldCheck,
-  },
-];
 
 const STEPS = [
   {
@@ -100,12 +72,6 @@ const GALLERY_PHOTOS = [
   { src: '/images/gallery-02.jpg', alt: 'Fragile boxed cargo secured on a warehouse trolley', width: 592, height: 1121 },
 ];
 
-const BADGES = [
-  { icon: Zap, label: 'Fast' },
-  { icon: ShieldCheck, label: 'Safe' },
-  { icon: BadgeCheck, label: 'Reliable' },
-];
-
 /* ------------------------------------------------------------------ hero */
 
 function Hero() {
@@ -126,13 +92,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70 md:text-[16px]">
-              DBZ – Delivered by Zay helps customers and businesses ship internationally from
-              Nigeria. From a single parcel to consolidated cargo, we move your shipment from
-              Abuja or Lagos to the UK, USA, Canada and more than 220 countries worldwide.
-            </p>
-            <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-white/55 md:text-[15px]">
-              One trusted partner, clear communication and careful handling — from booking to
-              final delivery.
+              DBZ (Delivered By Zay) is an international logistics and shipping company helping individuals and businesses ship from Nigeria to destinations around the world.
             </p>
 
             <div className="mt-8 flex max-w-sm flex-col gap-3.5 sm:max-w-none sm:flex-row sm:flex-wrap">
@@ -147,25 +107,6 @@ function Hero() {
                 Get a Quote
               </Button>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.14}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-              {BADGES.map(({ icon: Icon, label }, i) => (
-                <span key={label} className="flex items-center gap-6">
-                  {i > 0 && <span className="hidden h-8 w-px bg-white/15 sm:block" aria-hidden="true" />}
-                  <span className="inline-flex items-center gap-2.5 text-[14.5px] font-semibold text-white/85">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand/60 text-brand">
-                      <Icon className="h-4 w-4" strokeWidth={1.75} />
-                    </span>
-                    {label}
-                  </span>
-                </span>
-              ))}
-            </div>
-            <p className="mt-8 text-center text-[13px] text-white/45 sm:text-left">
-              Your trusted shipping partner.
-            </p>
           </Reveal>
         </div>
 
@@ -185,7 +126,7 @@ function Hero() {
                 style={{ background: 'radial-gradient(120% 120% at 80% 10%, #16306a 0%, #0A1A3A 55%, #071228 100%)' }}
               >
                 <span className="ghost-word bottom-2 right-2 text-[9rem] text-white" aria-hidden="true">DBZ</span>
-                <p className="relative z-10 text-[13px] font-medium text-white/60">Air &amp; sea cargo to 220+ destinations</p>
+                <p className="relative z-10 text-[13px] font-medium text-white/60">Express courier and cargo service options</p>
               </div>
             }
           />
@@ -229,9 +170,9 @@ function Explore() {
                 <Globe className="h-8 w-8 text-brand" strokeWidth={1.5} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[22px] font-bold leading-tight">220+ Countries</span>
+                <span className="block text-[22px] font-bold leading-tight">Express: 220+ Countries</span>
                 <span className="mt-1 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-deep">
-                  Explore Destinations
+                  Express Destinations
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </span>
@@ -273,7 +214,7 @@ function ServicesSection() {
           <SectionHeading
             eyebrow="What We Do"
             title="International Shipping Made Easy"
-            lead="Reliable international shipping from Nigeria to the UK, USA, Canada and over 220 countries worldwide. From personal parcels to commercial cargo, we make shipping easy, secure and reliable."
+            lead="Reliable international shipping from Nigeria to selected cargo routes and destinations worldwide. Express Shipping reaches over 220 countries and territories."
           />
         </div>
       </Section>
@@ -283,19 +224,21 @@ function ServicesSection() {
         <div className="shell">
           <SectionHeading eyebrow="Our Services" title="Shipping services shaped around you" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map(({ icon: Icon, ...s }, i) => (
+            {SERVICES.map(({ icon: Icon, highlights = [], quoteService, detailHref, ...s }, i) => (
               <Reveal key={s.id} delay={i * 0.06} className="h-full">
                 <article className="card card-hover group flex h-full flex-col p-7">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-ink text-brand transition-transform duration-300 group-hover:-translate-y-0.5">
                     <Icon className="h-6 w-6" strokeWidth={1.75} />
                   </span>
                   <h3 className="mt-5 text-[19px] font-bold leading-snug">{s.title}</h3>
-                  <p className="mt-2.5 flex-1 text-[13.5px] leading-relaxed text-ink/60">{s.body}</p>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink/60">{s.body}</p>
+                  <ServiceCardHighlights highlights={highlights} />
+                  <div className="flex-1" />
                   <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Link to={`/services#${s.id}`} className="text-[13.5px] font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">
                         Learn More
                       </Link>
-                      <Link to={`/get-a-quote?service=${encodeURIComponent(s.title)}`} className="text-[13.5px] font-semibold text-brand-deep">
+                      <Link to={`/get-a-quote?service=${encodeURIComponent(quoteService || s.title)}`} className="text-[13.5px] font-semibold text-brand-deep">
                         Request a Quote →
                       </Link>
                   </div>

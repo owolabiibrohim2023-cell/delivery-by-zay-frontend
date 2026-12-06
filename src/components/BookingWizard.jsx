@@ -72,7 +72,10 @@ function validateStep(step, data) {
     if (!required(p.type)) errors.type = 'Package type is required.';
     if (!required(p.category)) errors.category = 'Shipment category is required.';
     if (!required(p.description)) errors.description = 'A short description is required.';
-    if (!required(p.weight) || Number(p.weight) <= 0) errors.weight = 'Enter the weight in kg.';
+    if (!required(p.weight) || !Number.isFinite(Number(p.weight)) || Number(p.weight) <= 0) errors.weight = 'Enter the weight in kg.';
+    if (p.quantity !== '' && (!Number.isInteger(Number(p.quantity)) || Number(p.quantity) < 1)) {
+      errors.quantity = 'Quantity must be a whole number of at least 1.';
+    }
     if (!required(p.dimensions)) errors.dimensions = 'Dimensions are required (e.g. 40 × 35 × 30 cm).';
     if (!required(p.method)) errors.method = 'Choose a shipping method.';
     if (!required(p.deliveryOption)) errors.deliveryOption = 'Choose a delivery option.';
@@ -203,7 +206,7 @@ export default function BookingWizard() {
 
       <div className="p-6 md:p-9">
         {submitError && (
-          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+          <div className="mb-6 whitespace-pre-line rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
             {submitError}
           </div>
         )}
@@ -295,8 +298,8 @@ export default function BookingWizard() {
             <Field label="Weight (kg)" required error={errors.weight}>
               <TextInput type="number" min="0.1" step="0.1" value={data.pkg.weight} onChange={(e) => set('pkg', 'weight', e.target.value)} placeholder="e.g. 4.5" invalid={!!errors.weight} />
             </Field>
-            <Field label="Quantity (pieces)">
-              <TextInput type="number" min="1" value={data.pkg.quantity} onChange={(e) => set('pkg', 'quantity', e.target.value)} />
+            <Field label="Quantity (pieces)" error={errors.quantity}>
+              <TextInput type="number" min="1" step="1" value={data.pkg.quantity} onChange={(e) => set('pkg', 'quantity', e.target.value)} invalid={!!errors.quantity} />
             </Field>
             <div className="sm:col-span-2">
               <Field label="Dimensions (L × W × H cm)" required error={errors.dimensions}>

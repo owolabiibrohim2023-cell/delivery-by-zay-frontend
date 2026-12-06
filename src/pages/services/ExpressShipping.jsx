@@ -10,7 +10,7 @@ export default function ExpressShipping() {
       number="02"
       title="Express Shipping"
       lead="Fast-priority delivery for urgent packages."
-      intro="Fast-priority international delivery for customers who need their packages shipped urgently. Your parcel moves with priority handling through our express carrier partners — with a tracking number from the moment it leaves our hands."
+      intro="Express Shipping provides fast-priority international courier delivery to over 220 countries worldwide. Choose DHL Express, UPS, Aramex or FedEx for tracked delivery, subject to the carrier's estimated transit time."
       // TODO: main photo should be '/images/ups-yellow-box.jpg' (800×1000) once uploaded.
       photo={{
         src: '/images/fragile-bale-trolley.jpg',
@@ -19,15 +19,15 @@ export default function ExpressShipping() {
         height: 1269,
       }}
       facts={[
-        { label: 'DHL', value: '2–5 business days' },
-        { label: 'UPS', value: '5–8 business days' },
-        { label: 'Aramex', value: '5–8 business days' },
-        { label: 'FedEx', value: '7–10 business days' },
+        { label: 'DHL Express', value: 'Typically 2–5 business days' },
+        { label: 'UPS', value: 'Typically 5–8 business days' },
+        { label: 'Aramex', value: 'Typically 5–8 business days' },
+        { label: 'FedEx', value: 'Typically 7–10 business days' },
       ]}
       benefits={[
         { title: 'Priority handling', body: 'Express shipments are processed first at every stage — booking, dispatch and customs.' },
         { title: '220+ countries and territories', body: 'Express is our only service that reaches all 220+ destinations — see the Destinations page.' },
-        { title: 'Carrier tracking', body: 'Every express shipment carries a tracking number you can follow end to end.' },
+        { title: 'Carrier tracking', body: 'Every Express shipment carries a tracking number you can use to follow it end to end.' },
         { title: 'Trusted carriers', body: 'Your urgent packages travel with established international carriers: DHL, UPS, Aramex and FedEx.' },
       ]}
       process={[

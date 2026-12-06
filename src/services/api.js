@@ -8,11 +8,14 @@
 // backend. When it is not set the app runs in clearly-labelled mock mode.
 // ============================================================
 
+import { DEV_SESSION_KEY } from '../data/mock/devStore.js';
+
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '')
   .trim()
   .replace(/\/+$/, '');
 
 export const USE_MOCK = API_BASE_URL === '';
+export const AUTH_EXPIRED_EVENT = 'd3z:auth-expired';
 
 export const MOCK_MODE_NOTE =
   'Demonstration mode — data shown is sample content stored locally in your browser. Connect the FastAPI backend (VITE_API_BASE_URL) to enable live records.';
@@ -24,6 +27,62 @@ export class ApiError extends Error {
     this.status = status;
     this.payload = payload;
   }
+}
+
+function getErrorMessage(payload, status) {
+  const detail = payload?.detail;
+
+  if (typeof detail === 'string' && detail.trim()) return detail;
+
+  if (Array.isArray(detail)) {
+    const messages = detail.map((item) => {
+      if (typeof item === 'string') return item;
+      if (!item || typeof item !== 'object') return '';
+
+      const location = Array.isArray(item.loc)
+        ? item.loc.filter((part) => part !== 'body').join('.')
+        : '';
+      const message = typeof item.msg === 'string'
+        ? item.msg
+        : JSON.stringify(item);
+
+      return [location, message].filter(Boolean).join(': ');
+    }).filter(Boolean);
+
+    if (messages.length) return messages.join('\n');
+  }
+
+  if (typeof payload?.message === 'string' && payload.message.trim()) {
+    return payload.message;
+  }
+
+  if (detail && typeof detail === 'object') {
+    return JSON.stringify(detail);
+  }
+
+  return `Request failed (${status})`;
+}
+
+function getStoredAccessToken() {
+  try {
+    const session = JSON.parse(
+      window.localStorage.getItem(DEV_SESSION_KEY) || 'null'
+    );
+    return typeof session?.token === 'string' && session.token.trim()
+      ? session.token
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function expireSession() {
+  try {
+    window.localStorage.removeItem(DEV_SESSION_KEY);
+  } catch {
+    // The in-memory auth state is still cleared by the event listener.
+  }
+  window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
 }
 
 /**
@@ -41,14 +100,15 @@ export async function apiRequest(path, { method = 'GET', body, token, headers } 
   }
 
   let res;
+  const accessToken = token || getStoredAccessToken();
   try {
     res = await fetch(`${API_BASE_URL}${path}`, {
       method,
       headers: {
         Accept: 'application/json',
         ...(body ? { 'Content-Type': 'application/json' } : {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -67,9 +127,16 @@ export async function apiRequest(path, { method = 'GET', body, token, headers } 
   }
 
   if (!res.ok) {
-    const message =
-      (payload && (payload.detail || payload.message)) ||
-      `Request failed (${res.status})`;
+    if (res.status === 401) {
+      expireSession();
+      throw new ApiError(
+        'Your session has expired or is no longer valid. Please sign in again.',
+        res.status,
+        payload
+      );
+    }
+
+    const message = getErrorMessage(payload, res.status);
     throw new ApiError(message, res.status, payload);
   }
 

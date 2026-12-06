@@ -11,6 +11,7 @@ export default function AirSeaCargo() {
       title="Air & Sea Cargo"
       lead="International cargo solutions for larger shipments."
       intro="International cargo solutions for larger shipments, bulk goods and consolidated consignments. Send by air when speed matters, or by sea when volume matters — our team advises the best route for your cargo."
+      cargoComparison
       photo={{
         src: '/images/cargo-pallet-top.jpg',
         alt: 'Taped cargo boxes stacked on a pallet jack ready for shipment',
@@ -18,14 +19,14 @@ export default function AirSeaCargo() {
         height: 1156,
       }}
       facts={[
-        { label: 'Air cargo transit', value: '10–15 business days', note: 'Every air cargo option includes a tracking ID.' },
-        { label: 'Sea cargo transit', value: '6–8 weeks after departure' },
+        { label: 'Air cargo transit', value: 'Typically 10–15 business days', note: 'Every Air Cargo shipment includes a tracking ID customers can use to track their shipment.' },
+        { label: 'Sea cargo transit', value: 'Typically 6–8 weeks after departure' },
         { label: 'Air destinations', value: 'UK, USA, Canada, Europe and selected African countries', note: 'Libya, Kenya, Tanzania, Uganda and South Africa.' },
-        { label: 'Sea destinations', value: 'United Kingdom' },
+        { label: 'Sea destinations', value: 'United Kingdom (UK) only' },
       ]}
       benefits={[
-        { title: 'Air cargo', body: 'Larger shipments by air reach the UK, USA, Canada, Europe and selected African countries in 10–15 business days — with a tracking ID on every air option.' },
-        { title: 'Sea cargo', body: 'Bulk goods and consolidated consignments to the United Kingdom by sea, arriving 6–8 weeks after departure.' },
+        { title: 'Air cargo', body: 'Larger shipments by air reach the UK, USA, Canada, Europe and selected African countries in typically 10–15 business days. Every shipment has a tracking ID customers can use to follow its progress.' },
+        { title: 'Sea cargo', body: 'Bulk goods and consolidated consignments to the United Kingdom only, typically arriving 6–8 weeks after departure.' },
         { title: 'Doorstep or warehouse pickup', body: 'UK air cargo is doorstep delivery only. USA cargo offers Houston warehouse pickup or doorstep delivery. Canada offers Ontario and Calgary warehouse pickup, or doorstep delivery.' },
         { title: 'Consolidated consignments', body: 'Combine goods into one consolidated shipment to move larger volumes efficiently.' },
       ]}

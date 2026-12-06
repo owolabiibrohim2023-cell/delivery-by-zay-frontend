@@ -36,8 +36,8 @@ export default function About() {
               <p className="mt-6 text-[15px] leading-relaxed text-ink/60 md:text-[16px]">
                 {BUSINESS.name} is an international logistics business operating from Nigeria, with
                 drop-off locations in Abuja and Lagos. We help individuals and businesses send
-                parcels, documents and cargo to the UK, USA, Canada and over 220 countries and
-                territories.
+                parcels and documents through Express Shipping to over 220 countries and
+                territories, with Air and Sea Cargo available on their listed routes.
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-ink/60 md:text-[16px]">
                 We focus on what matters to the customer: careful handling, clear communication and
@@ -127,7 +127,7 @@ export default function About() {
               {[
                   ['Commitment to safe delivery', 'Secure package handling and professional documentation practices on every shipment we accept.'],
                   ['Customer-focused service', 'Support before, during and after shipping — from packaging advice to delivery confirmation.'],
-                  ['A growing shipping network', 'Origin hubs in Abuja and Lagos connecting to the UK, USA, Canada and 220+ countries and territories.'],
+                  ['A growing shipping network', 'Origin hubs in Abuja and Lagos connecting to confirmed cargo routes and Express destinations in over 220 countries and territories.'],
                   ['One point of contact', 'Booking, tracking, quotations and support — all handled by one dedicated team.'],
                 ].map(([title, body]) => (
                   <li key={title} className="flex gap-4">

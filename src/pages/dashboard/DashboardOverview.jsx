@@ -13,24 +13,30 @@ import { formatDate } from '../../utils/format.js';
 
 export default function DashboardOverview() {
   usePageTitle('Dashboard');
-  const { user } = useAuth();
+  const { user, ready } = useAuth();
   const [shipments, setShipments] = useState(null);
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
     let alive = true;
+    if (!ready || !user) {
+      return () => {
+        alive = false;
+      };
+    }
+
     shipmentService
-      .listMine(user?.email)
+      .listMine(user.email)
       .then((list) => alive && setShipments(list))
       .catch(() => alive && setShipments([]));
     notificationService
-      .listFor(user?.email)
+      .listFor(user.email)
       .then((list) => alive && setNotifications(notificationService.appliedReadState(list)))
       .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [user]);
+  }, [ready, user]);
 
   if (!shipments) return <LoadingState label="Loading dashboard" />;
 
