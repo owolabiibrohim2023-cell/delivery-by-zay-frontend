@@ -85,9 +85,9 @@ function Hero() {
         <div>
           <Reveal>
             <span className="eyebrow eyebrow--light">International Logistics</span>
-            <h1 className="h-display mt-5 text-4xl sm:text-5xl lg:text-[60px] lg:leading-[1.1]">
-              Your World. Our Delivery{' '}
-              <span className="text-gold-gradient">Network.</span>
+            <h1 className="h-display mt-5 text-4xl sm:text-7xl lg:text-[60px] lg:leading-[1.1]">
+              Connecting Worlds. Delivery{' '}
+              <span className="text-gold-gradient">Trust.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.08}>
