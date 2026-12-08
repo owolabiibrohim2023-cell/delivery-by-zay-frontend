@@ -28,6 +28,14 @@ export const SERVICES = [
         label: 'Worldwide delivery',
         value: 'Over 220 countries — Express Shipping only.',
       },
+      {
+        label: 'Minimum shipment weight',
+        value: 'You can ship items starting from as little as 0.5kg through our Express Shipping service. There is no minimum weight requirement.',
+      },
+      {
+        label: 'Suitable for',
+        value: 'This service is ideal for shipping lightweight packages and time-sensitive shipments that require fast international delivery.',
+      },
     ],
     quoteService: 'Express Shipping',
   },
@@ -47,6 +55,10 @@ export const SERVICES = [
         label: 'Available destinations',
         value: 'United Kingdom, USA, Canada, Europe, Libya, Kenya, Tanzania, Uganda and South Africa.',
       },
+      {
+        label: 'Suitable for',
+        value: 'This service is suitable for shipping packages weighing above 10kg. It is an ideal option for individuals and businesses transporting larger packages internationally.',
+      },
     ],
     quoteService: 'Air Cargo',
   },
@@ -59,6 +71,11 @@ export const SERVICES = [
     highlights: [
       { label: 'Delivery time', value: '6–8 weeks after departure.' },
       { label: 'Available destination', value: 'United Kingdom (UK) only.' },
+      { label: 'Minimum shipment weight', value: 'Sea Cargo has a minimum shipment requirement of 100kg.' },
+      {
+        label: 'Suitable for',
+        value: 'This service is suitable for shipping large and heavy packages weighing 100kg and above. It is an economical option for customers transporting bulky or heavy goods.',
+      },
     ],
     quoteService: 'Sea Cargo',
   },

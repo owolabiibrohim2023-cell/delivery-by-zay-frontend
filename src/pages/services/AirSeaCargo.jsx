@@ -21,8 +21,20 @@ export default function AirSeaCargo() {
       facts={[
         { label: 'Air cargo transit', value: 'Typically 10–15 business days', note: 'Every Air Cargo shipment includes a tracking ID customers can use to track their shipment.' },
         { label: 'Sea cargo transit', value: 'Typically 6–8 weeks after departure' },
-        { label: 'Air destinations', value: 'UK, USA, Canada, Europe and selected African countries', note: 'Libya, Kenya, Tanzania, Uganda and South Africa.' },
+        { label: 'Air destinations', value: 'United Kingdom, USA, Canada, Europe, Libya, Kenya, Tanzania, Uganda and South Africa.' },
         { label: 'Sea destinations', value: 'United Kingdom (UK) only' },
+        {
+          label: 'Air Cargo suitable for',
+          value: 'This service is suitable for shipping packages weighing above 10kg. It is an ideal option for individuals and businesses transporting larger packages internationally.',
+        },
+        {
+          label: 'Sea Cargo minimum shipment weight',
+          value: 'Sea Cargo has a minimum shipment requirement of 100kg.',
+        },
+        {
+          label: 'Sea Cargo suitable for',
+          value: 'This service is suitable for shipping large and heavy packages weighing 100kg and above. It is an economical option for customers transporting bulky or heavy goods.',
+        },
       ]}
       benefits={[
         { title: 'Air cargo', body: 'Larger shipments by air reach the UK, USA, Canada, Europe and selected African countries in typically 10–15 business days. Every shipment has a tracking ID customers can use to follow its progress.' },

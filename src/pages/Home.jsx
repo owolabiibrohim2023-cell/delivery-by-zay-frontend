@@ -21,7 +21,6 @@ import Photo from '../components/Photo.jsx';
 import Gallery from '../components/Gallery.jsx';
 import ServiceCardHighlights from '../components/ServiceCardHighlights.jsx';
 import { BUSINESS, mapsUrl } from '../data/media.js';
-import { AIR_CARGO_DESTINATIONS } from '../data/destinations.js';
 import { SERVICES } from '../data/services.js';
 import { REVIEWS, REVIEWS_SUMMARY, GOOGLE_LISTING_URL } from '../data/reviews.js';
 
@@ -50,8 +49,12 @@ const STEPS = [
   },
 ];
 
-/* Real, confirmed destinations (data/destinations.js) — text chips, no imagery. */
-const FEATURED_DESTINATIONS = AIR_CARGO_DESTINATIONS.slice(0, 4);
+const FEATURED_DESTINATIONS = [
+  'United States',
+  'Canada',
+  'United Kingdom',
+  'Other European Countries',
+];
 
 const WHY = [
   { icon: Globe, title: 'Global Shipping Network', body: 'Connecting Nigeria to the world through reliable international shipping routes' },
@@ -92,7 +95,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70 md:text-[16px]">
-              DBZ (Delivered By Zay) is an international logistics and shipping company helping individuals and businesses ship from Nigeria to destinations around the world.
+              DBZ  is an international logistics and shipping company helping individuals and businesses ship from Nigeria to destinations around the world.
             </p>
 
             <div className="mt-8 flex max-w-sm flex-col gap-3.5 sm:max-w-none sm:flex-row sm:flex-wrap">
@@ -110,19 +113,19 @@ function Hero() {
           </Reveal>
         </div>
 
-          {/* Visual — DBZ-liveried cargo freighter at golden hour (brand livery: D3Z tail, "Delivered By Zay" fuselage) */}
-          <Reveal delay={0.12} className="relative">
-            <Photo
-              src="/images/hero-aircraft.webp?v=5"
-              alt="DBZ – Delivered by Zay cargo aircraft with branded navy and gold livery on an airport apron at sunset, cargo pallets ready for loading"
-              width={1800}
-              height={1800}
-              eager
-              imgClassName="object-[50%_35%]"
-              className="aspect-[4/5] w-full rounded-2xl shadow-lift md:aspect-[5/6]"
+        {/* Visual — DBZ warehouse, staff and prepared shipments */}
+        <Reveal delay={0.12} className="relative">
+          <Photo
+            src="/images/hero-warehouse.png?v=1"
+            alt="DBZ warehouse staff in branded uniforms preparing packages for international shipment"
+            width={1536}
+            height={864}
+            eager
+            imgClassName="object-center"
+            className="aspect-[16/9] w-full rounded-2xl shadow-lift"
             fallback={
               <div
-                className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl shadow-lift"
+                className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-2xl shadow-lift"
                 style={{ background: 'radial-gradient(120% 120% at 80% 10%, #16306a 0%, #0A1A3A 55%, #071228 100%)' }}
               >
                 <span className="ghost-word bottom-2 right-2 text-[9rem] text-white" aria-hidden="true">DBZ</span>
@@ -185,7 +188,7 @@ function Explore() {
           <p className="mt-10 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-ink/45">
             Popular destinations
           </p>
-          <div className="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2.5">
+          <div className="mx-auto mt-4 grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
             {FEATURED_DESTINATIONS.map((d) => (
               <Link
                 key={d}

@@ -23,6 +23,14 @@ export default function ExpressShipping() {
         { label: 'UPS', value: 'Typically 5–8 business days' },
         { label: 'Aramex', value: 'Typically 5–8 business days' },
         { label: 'FedEx', value: 'Typically 7–10 business days' },
+        {
+          label: 'Minimum shipment weight',
+          value: 'You can ship items starting from as little as 0.5kg through our Express Shipping service. There is no minimum weight requirement.',
+        },
+        {
+          label: 'Suitable for',
+          value: 'This service is ideal for shipping lightweight packages and time-sensitive shipments that require fast international delivery.',
+        },
       ]}
       benefits={[
         { title: 'Priority handling', body: 'Express shipments are processed first at every stage — booking, dispatch and customs.' },
