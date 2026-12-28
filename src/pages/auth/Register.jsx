@@ -35,7 +35,7 @@ export default function Register() {
     setError('');
     try {
       await register(form);
-      navigate('/dashboard', { replace: true });
+      navigate(`/verify-email?email=${encodeURIComponent(form.email.trim())}`, { replace: true });
     } catch (err) {
       setError(err.message || 'Could not create your account.');
     } finally {

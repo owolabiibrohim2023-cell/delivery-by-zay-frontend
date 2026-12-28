@@ -81,12 +81,7 @@ export async function register({ name, full_name, email, phone, password }) {
       },
     });
 
-    if (typeof data?.access_token !== 'string' || !data.access_token.trim()) {
-      throw new Error('The API did not return an access token. Please try again.');
-    }
-
-    saveSession(data.user, data.access_token);
-    return data.user;
+    return data;
   }
 
   // Development-only mock registration.
@@ -116,7 +111,7 @@ export async function register({ name, full_name, email, phone, password }) {
     at: new Date().toISOString(),
   });
 
-  return publicUser(saveSession(user));
+  return publicUser(user);
 }
 
 export async function login({ email, password }) {
@@ -143,6 +138,35 @@ export async function login({ email, password }) {
   }
 
   return publicUser(saveSession(user));
+}
+
+export async function verifyEmail({ email, code }) {
+  if (USE_MOCK) {
+    throw new Error('Email verification requires a connection to the DBZ API.');
+  }
+
+  const data = await apiRequest('/api/auth/verify-email', {
+    method: 'POST',
+    body: { email, code },
+  });
+
+  if (typeof data?.access_token !== 'string' || !data.access_token.trim()) {
+    throw new Error('The API did not return an access token. Please try again.');
+  }
+
+  saveSession(data.user, data.access_token);
+  return data.user;
+}
+
+export async function resendVerification(email) {
+  if (USE_MOCK) {
+    throw new Error('Resending verification codes requires a connection to the DBZ API.');
+  }
+
+  return apiRequest('/api/auth/resend-verification', {
+    method: 'POST',
+    body: { email },
+  });
 }
 
 export function logout() {

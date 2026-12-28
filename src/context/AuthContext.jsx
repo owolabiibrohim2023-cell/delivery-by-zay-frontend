@@ -35,7 +35,11 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = useCallback(async (payload) => {
-    const u = await authService.register(payload);
+    return authService.register(payload);
+  }, []);
+
+  const verifyEmail = useCallback(async (payload) => {
+    const u = await authService.verifyEmail(payload);
     setUser(u);
     return u;
   }, []);
@@ -54,10 +58,11 @@ export function AuthProvider({ children }) {
       isAdmin: user?.role === 'admin',
       login,
       register,
+      verifyEmail,
       logout,
       updateLocalUser: (patch) => setUser((u) => ({ ...u, ...patch })),
     }),
-    [user, ready, login, register, logout]
+    [user, ready, login, register, verifyEmail, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

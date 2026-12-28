@@ -19,6 +19,7 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [verificationRequired, setVerificationRequired] = useState(false);
 
   const from = location.state?.from || null;
   const reason = location.state?.reason;
@@ -33,11 +34,17 @@ export default function Login() {
 
     setBusy(true);
     setError('');
+    setVerificationRequired(false);
     try {
       const user = await login(form);
       navigate(user.role === 'admin' ? '/admin' : from || '/dashboard', { replace: true });
     } catch (err) {
-      setError(err.message || 'Could not sign you in.');
+      if (err.status === 403) {
+        setVerificationRequired(true);
+        setError('Your email address has not been verified yet.');
+      } else {
+        setError(err.message || 'Could not sign you in.');
+      }
     } finally {
       setBusy(false);
     }
@@ -63,6 +70,14 @@ export default function Login() {
       {error && (
         <div className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
           {error}
+          {verificationRequired && (
+            <Link
+              to={`/verify-email?email=${encodeURIComponent(form.email.trim())}`}
+              className="mt-2 block font-semibold underline underline-offset-2"
+            >
+              Verify your email address
+            </Link>
+          )}
         </div>
       )}
 

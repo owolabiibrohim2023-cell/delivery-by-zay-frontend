@@ -30,6 +30,7 @@ const SecureHandling = lazy(() => import('./pages/services/SecureHandling.jsx'))
 // Auth + dashboard + admin views are code-split
 const Login = lazy(() => import('./pages/auth/Login.jsx'));
 const Register = lazy(() => import('./pages/auth/Register.jsx'));
+const VerifyEmail = lazy(() => import('./pages/auth/VerifyEmail.jsx'));
 const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword.jsx'));
 
 const DashboardOverview = lazy(() => import('./pages/dashboard/DashboardOverview.jsx'));
@@ -99,6 +100,7 @@ export default function App() {
               <Route element={<AuthLayout />}>
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/verify-email" element={<VerifyEmail />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
               </Route>
 
