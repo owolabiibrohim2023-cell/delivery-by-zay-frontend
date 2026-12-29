@@ -1,7 +1,7 @@
 // DBZ brand media assets and business information.
 
 export const BUSINESS = {
-  name: 'DBZ – Delivered by Zay',
+  name: 'Delivered by Zay (DBZ)',
   shortName: 'DBZ',
   tagline: 'Your trusted shipping partner.',
   slogan: 'Fast. Safe. Reliable.',

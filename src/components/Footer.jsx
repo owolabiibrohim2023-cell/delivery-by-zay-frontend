@@ -17,10 +17,10 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Brand */}
           <div>
-            <Link to="/" aria-label="DBZ – Delivered by Zay home" className="inline-block transition-transform duration-300 hover:scale-[1.02]">
+            <Link to="/" aria-label="Delivered by Zay (DBZ) home" className="inline-block transition-transform duration-300 hover:scale-[1.02]">
               <img
                 src="/images/d3z-logo.jpg?v=2"
-                alt="DBZ — Delivered By Zay"
+                alt="Delivered by Zay (DBZ)"
                 className="h-12 w-auto rounded-lg md:h-14"
                 width="150"
                 height="56"
@@ -104,7 +104,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/40 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 DBZ - Delivered by Zay. All rights reserved.</p>
+          <p>© 2026 Delivered by Zay (DBZ). All rights reserved.</p>
           <p>{BUSINESS.slogan}</p>
         </div>
       </div>

@@ -3,24 +3,26 @@
 @tailwind utilities;
 
 /* ============================================================
-   DBZ – Delivered by Zay · Design System
-   Deep navy #0A1A3A · Gold #C9A24B · Cream #F7F3EA · White
+   Delivered by Zay (DBZ) · Design System
+   Black #0B0B0B · Charcoal #171717 · Gold #D6A52D · Cream #F7F5F0
    ============================================================ */
 
 @layer base {
   :root {
-    --navy: #0a1a3a;
-    --navy-2: #102552;
-    --gold: #c9a24b;
-    --gold-light: #e3c77a;
-    --cream: #f7f3ea;
+    --ink: #0b0b0b;
+    --coal: #171717;
+    --gold: #d6a52d;
+    --gold-light: #e9bf55;
+    --gold-deep: #85600e;
+    --cream: #f7f5f0;
+    --light-grey: #f1f1f1;
   }
 
   html,
   body {
     overflow-x: clip;
     background-color: #ffffff;
-    color: #0a1a3a;
+    color: var(--ink);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -30,8 +32,8 @@
   }
 
   ::selection {
-    background: #c9a24b;
-    color: #0a1a3a;
+    background: var(--gold);
+    color: var(--ink);
   }
 
   h1, h2, h3, h4 {
@@ -39,18 +41,18 @@
   }
 
   :focus-visible {
-    outline: 2px solid #c9a24b;
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
   }
 
   /* Slim premium scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #cdd6e4 transparent;
+    scrollbar-color: #d0d0d0 transparent;
   }
   *::-webkit-scrollbar { width: 8px; height: 8px; }
-  *::-webkit-scrollbar-thumb { background: #cdd6e4; border-radius: 8px; }
-  *::-webkit-scrollbar-thumb:hover { background: #c9a24b; }
+  *::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 8px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--gold); }
   *::-webkit-scrollbar-track { background: transparent; }
 }
 
@@ -77,7 +79,7 @@
 
   /* Gold gradient text (headline accents) */
   .text-gold-gradient {
-    background: linear-gradient(115deg, #e3c77a 0%, #c9a24b 55%, #a88434 100%);
+    background: linear-gradient(115deg, #f2ca62 0%, #d6a52d 55%, #f2ca62 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -89,8 +91,8 @@
     @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-sans text-[13.5px] font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn text-ink shadow-[0_8px_24px_-10px_rgba(201,162,75,.75)] hover:-translate-y-0.5 hover:brightness-[1.06] active:translate-y-0;
-    background: linear-gradient(120deg, #e3c77a 0%, #c9a24b 60%, #b8923e 100%);
+    @apply btn text-ink shadow-[0_8px_24px_-10px_rgba(214,165,45,.55)] hover:-translate-y-0.5 hover:brightness-[1.06] active:translate-y-0;
+    background: linear-gradient(120deg, #e9bf55 0%, #d6a52d 60%, #c18d16 100%);
   }
   .btn-dark {
     @apply btn bg-ink text-white hover:-translate-y-0.5 hover:bg-coal hover:shadow-lift active:translate-y-0;
@@ -98,14 +100,14 @@
   .btn-outline {
     @apply btn border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-white;
   }
-  /* Gold outline button (for navy backgrounds) */
+  /* Gold outline button (for dark backgrounds) */
   .btn-gold-outline {
     @apply btn border border-brand bg-transparent text-brand-light hover:-translate-y-0.5 hover:bg-brand hover:text-ink;
   }
   .btn-ghost-light {
     @apply btn border border-white/25 bg-transparent text-white hover:border-brand hover:text-brand-light;
   }
-  /* Solid white button — strong-visibility secondary CTA on navy backgrounds */
+  /* Solid white button — strong-visibility secondary CTA on dark backgrounds */
   .btn-white {
     @apply btn bg-white text-ink hover:-translate-y-0.5 hover:bg-mist hover:shadow-lift active:translate-y-0;
   }
@@ -148,7 +150,7 @@
 
   /* Sample / placeholder chips */
   .chip-sample {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-50 px-3 py-1 font-mono text-[10.5px] font-semibold text-sky-700;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/10 px-3 py-1 font-mono text-[10.5px] font-semibold text-brand-deep;
   }
   .chip-placeholder {
     @apply inline-flex items-center rounded-full border border-dashed border-ink/30 bg-mist px-3 py-1 font-mono text-[10.5px] text-ink/55;

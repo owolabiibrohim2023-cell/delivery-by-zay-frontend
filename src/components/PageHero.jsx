@@ -2,7 +2,7 @@ import Reveal from './Reveal.jsx';
 
 /**
  * Consistent page header for inner pages:
- * navy band, subtle background typography, gold accent.
+ * black band, subtle background typography, gold accent.
  */
 export default function PageHero({ eyebrow, title, lead, ghost, children }) {
   return (

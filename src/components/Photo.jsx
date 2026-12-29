@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 /**
  * Image with graceful fallback. Renders the real photo; if the file is
- * missing it shows a navy placeholder block of the same size (per client
+ * missing it shows a black placeholder block of the same size (per client
  * spec — no stock photos, no broken images). Drop the file into
  * /public/images/ later and it appears with no code changes.
  */

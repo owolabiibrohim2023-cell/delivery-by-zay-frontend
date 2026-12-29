@@ -21,12 +21,12 @@ function Wordmark({ className = '' }) {
     <Link
       to="/"
       className={`group inline-flex shrink-0 items-center gap-3 ${className}`}
-      aria-label="DBZ – Delivered by Zay home"
+      aria-label="Delivered by Zay (DBZ) home"
     >
       <img
         src="/images/d3z-logo.jpg?v=2"
-        alt="DBZ — Delivered By Zay"
-        className="h-10 w-auto rounded-lg border border-ink/10 transition-transform duration-300 group-hover:scale-[1.03] md:h-11"
+        alt="Delivered by Zay (DBZ)"
+        className="h-10 w-auto rounded-lg border border-white/10 transition-transform duration-300 group-hover:scale-[1.03] md:h-11"
         width="124"
         height="44"
         loading="eager"
@@ -147,7 +147,7 @@ function MenuDrawer({ open, onClose }) {
 
 /**
  * DBZ site navigation — one sticky header for every public page.
- * Navy links on white, gold "Get a Quote" button; on mobile the logo
+ * Black header with gold-accented links and CTA; on mobile the logo
  * sits left and the menu icon right.
  */
 export default function Navbar() {
@@ -162,7 +162,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-[60] w-full border-b border-ink/10 bg-white/95 shadow-[0_1px_0_rgba(10,26,58,0.05)] backdrop-blur-md">
+      <header className="sticky top-0 z-[60] w-full border-b border-white/10 bg-ink/95 shadow-[0_1px_0_rgba(0,0,0,0.2)] backdrop-blur-md">
         <div className="shell flex h-[68px] items-center justify-between gap-4">
           <Wordmark />
 
@@ -175,7 +175,7 @@ export default function Navbar() {
                 end={link.end}
                 className={({ isActive }) =>
                   `relative text-[13.5px] font-medium transition-colors ${
-                    isActive ? 'text-ink' : 'text-ink/60 hover:text-ink'
+                    isActive ? 'text-brand-light' : 'text-white/70 hover:text-brand-light'
                   } after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-0 after:bg-brand after:transition-all hover:after:w-full ${
                     isActive ? 'after:w-full' : ''
                   }`
@@ -191,7 +191,7 @@ export default function Navbar() {
               href={BUSINESS.instagramLink}
               target="_blank"
               rel="noreferrer"
-              className="hidden text-[13px] font-medium text-ink transition-colors hover:text-ink/60 md:inline-flex"
+              className="hidden text-[13px] font-medium text-white/70 transition-colors hover:text-brand-light md:inline-flex"
             >
               Follow
             </a>
@@ -206,7 +206,7 @@ export default function Navbar() {
             {user && (
               <Link
                 to={user.role === 'admin' ? '/admin' : '/dashboard'}
-                className="hidden rounded-full bg-ink px-5 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-coal md:inline-flex"
+                className="hidden rounded-full bg-brand px-5 py-2.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-brand-light md:inline-flex"
               >
                 {user.role === 'admin' ? 'Admin' : 'Dashboard'}
               </Link>
@@ -214,7 +214,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setMenuOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:bg-mist"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/10 hover:text-brand-light"
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="d3z-menu-drawer"

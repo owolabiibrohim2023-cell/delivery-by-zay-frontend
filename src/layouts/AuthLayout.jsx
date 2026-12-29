@@ -7,10 +7,10 @@ export default function AuthLayout() {
       {/* Form side */}
       <div className="flex flex-col bg-paper">
         <div className="flex items-center justify-between px-5 py-5 md:px-10">
-          <Link to="/" className="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="DBZ – Delivered by Zay home">
+          <Link to="/" className="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="Delivered by Zay (DBZ) home">
             <img
               src="/images/d3z-logo.jpg"
-              alt="DBZ — Delivered By Zay"
+              alt="Delivered by Zay (DBZ)"
               className="h-10 w-auto rounded-lg md:h-11"
               width="124"
               height="44"

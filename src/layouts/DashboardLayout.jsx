@@ -60,7 +60,7 @@ function SidebarContent({ kind, onNavigate, unread }) {
       <Link to="/" className="flex items-center px-5 pb-6 pt-6" onClick={onNavigate}>
         <img
           src="/images/d3z-logo.jpg"
-          alt="DBZ — Delivered By Zay"
+          alt="Delivered by Zay (DBZ)"
           className="h-10 w-auto rounded-lg"
           width="124"
           height="44"
@@ -82,14 +82,14 @@ function SidebarContent({ kind, onNavigate, unread }) {
                 className={({ isActive }) =>
                   `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition-all ${
                     isActive
-                      ? 'bg-white/10 text-white'
+                      ? 'bg-brand/10 text-brand-light'
                       : 'text-white/55 hover:bg-white/5 hover:text-white'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <item.icon className={`h-[17px] w-[17px] ${isActive ? 'text-brand' : 'text-white/40 group-hover:text-white/70'}`} strokeWidth={2} />
+                    <item.icon className={`h-[17px] w-[17px] ${isActive ? 'text-brand-light' : 'text-white/40 group-hover:text-white/70'}`} strokeWidth={2} />
                     <span className="flex-1">{item.label}</span>
                     {item.badge === 'notifications' && unread > 0 && (
                       <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 font-mono text-[10px] font-bold text-ink">

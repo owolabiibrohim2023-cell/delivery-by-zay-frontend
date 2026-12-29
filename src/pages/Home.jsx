@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
+  Clock3,
   Globe,
+  House,
   Mail,
   MapPin,
   MessageCircle,
@@ -12,6 +14,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Star,
+  Warehouse,
 } from 'lucide-react';
 import usePageTitle from '../hooks/usePageTitle.js';
 import Section, { SectionHeading } from '../components/Section.jsx';
@@ -81,13 +84,17 @@ function Hero() {
   return (
     <section
       className="relative overflow-hidden bg-ink text-white"
-      aria-label="DBZ international shipping introduction"
+      aria-label="Delivered by Zay (DBZ) international shipping introduction"
     >
       <div className="shell relative z-10 grid items-center gap-10 pb-14 pt-12 md:pb-20 md:pt-16 lg:grid-cols-[1.05fr_0.9fr] lg:gap-14">
         {/* Copy — left column */}
         <div>
           <Reveal>
-            <span className="eyebrow eyebrow--light">International Logistics</span>
+            <span className="eyebrow eyebrow--light flex-wrap">
+              <strong className="font-bold text-brand-light">Delivered by Zay (DBZ)</strong>
+              <span aria-hidden="true">|</span>
+              <span>International Logistics</span>
+            </span>
             <h1 className="h-display mt-5 text-4xl sm:text-7xl lg:text-[60px] lg:leading-[1.1]">
               Connecting Worlds. Delivery{' '}
               <span className="text-gold-gradient">Trust.</span>
@@ -95,7 +102,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70 md:text-[16px]">
-              DBZ  is an international logistics and shipping company helping individuals and businesses ship from Nigeria to destinations around the world.
+              Delivered by Zay (DBZ) is an international logistics and shipping company helping individuals and businesses ship from Nigeria to destinations around the world.
             </p>
 
             <div className="mt-8 flex max-w-sm flex-col gap-3.5 sm:max-w-none sm:flex-row sm:flex-wrap">
@@ -126,7 +133,7 @@ function Hero() {
             fallback={
               <div
                 className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-2xl shadow-lift"
-                style={{ background: 'radial-gradient(120% 120% at 80% 10%, #16306a 0%, #0A1A3A 55%, #071228 100%)' }}
+                style={{ background: 'radial-gradient(120% 120% at 80% 10%, #2c2c2c 0%, #171717 55%, #0b0b0b 100%)' }}
               >
                 <span className="ghost-word bottom-2 right-2 text-[9rem] text-white" aria-hidden="true">DBZ</span>
                 <p className="relative z-10 text-[13px] font-medium text-white/60">Express courier and cargo service options</p>
@@ -143,7 +150,7 @@ function Hero() {
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <path d="M0,64 C240,20 480,18 720,46 C960,74 1200,74 1440,38 L1440,100 L0,100 Z" fill="#F7F3EA" />
+        <path d="M0,64 C240,20 480,18 720,46 C960,74 1200,74 1440,38 L1440,100 L0,100 Z" fill="#F7F5F0" />
       </svg>
     </section>
   );
@@ -199,6 +206,161 @@ function Explore() {
                 {d}
               </Link>
             ))}
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+/* -------------------------------------------------------- cargo rates */
+
+function RateOption({ icon: Icon, title, price, details }) {
+  return (
+    <div className="rounded-xl border border-ink/10 bg-mist p-5">
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink text-brand">
+          <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        </span>
+        <h4 className="text-[14px] font-bold leading-snug">{title}</h4>
+      </div>
+      <p className="mt-4 flex flex-wrap items-baseline gap-x-1.5">
+        <span className="text-2xl font-bold leading-none text-brand-deep">{price}</span>
+        <span className="text-[12px] font-medium text-ink/55">per kg</span>
+      </p>
+      <ul className="mt-4 space-y-2.5 border-t border-ink/10 pt-4 text-[12.5px] leading-relaxed text-ink/65">
+        {details.map((detail) => (
+          <li key={detail} className="flex gap-2">
+            {detail.startsWith('Estimated delivery:') ? (
+              <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-deep" aria-hidden="true" />
+            ) : (
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+            )}
+            <span>{detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function CargoRates() {
+  const countries = [
+    {
+      code: 'usa',
+      flag: '🇺🇸',
+      country: 'USA Cargo Shipping',
+      options: [
+        {
+          icon: House,
+          title: 'Doorstep Delivery',
+          price: '₦16,500',
+          details: [
+            'Delivery to all states in the USA.',
+            'Estimated delivery: 10–15 business days.',
+            'No extra charges.',
+          ],
+        },
+        {
+          icon: Warehouse,
+          title: 'Houston Warehouse Pickup',
+          price: '₦13,000',
+          details: [
+            'Pickup from our Houston warehouse.',
+            'Estimated delivery: 10–15 business days.',
+            'No extra charges.',
+          ],
+        },
+      ],
+    },
+    {
+      code: 'uk',
+      flag: '🇬🇧',
+      country: 'UK Cargo Shipping',
+      options: [
+        {
+          icon: House,
+          title: 'Doorstep Delivery Only',
+          price: '₦10,000',
+          details: [
+            "Delivery directly to customers' doorsteps anywhere in the UK.",
+            'Estimated delivery: 7–10 business days.',
+          ],
+        },
+      ],
+    },
+    {
+      code: 'canada',
+      flag: '🇨🇦',
+      country: 'Canada Cargo Shipping',
+      options: [
+        {
+          icon: Warehouse,
+          title: 'Warehouse Pickup',
+          price: '₦9,500',
+          details: [
+            'Shipping to our Ontario or Calgary warehouse.',
+            'Additional customs clearance: $2 per kg, payable in USD during pickup in Canada.',
+          ],
+        },
+        {
+          icon: House,
+          title: 'Doorstep Delivery',
+          price: '₦9,500',
+          details: [
+            'Shipping fee; customs clearance: $2 per kg.',
+            'Additional doorstep delivery: $2 per kg.',
+            'Both additional charges are payable in USD.',
+          ],
+        },
+      ],
+    },
+  ];
+
+  return (
+    <Section>
+      <div className="shell">
+        <SectionHeading
+          eyebrow="Transparent cargo pricing"
+          title="International Cargo Shipping Rates"
+          lead="Ship internationally with reliable delivery, transparent pricing and convenient collection options."
+          align="center"
+        />
+        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {countries.map(({ code, flag, country, options }, index) => (
+            <Reveal key={code} delay={index * 0.06} className="h-full">
+              <article
+                className="card flex h-full flex-col p-5 sm:p-6"
+                aria-labelledby={`cargo-rate-${code}`}
+              >
+                <div className="mb-5 flex items-center gap-3 border-b border-ink/10 pb-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink text-2xl" aria-hidden="true">
+                    {flag}
+                  </span>
+                  <h3 id={`cargo-rate-${code}`} className="text-[18px] font-bold leading-snug">
+                    {country}
+                  </h3>
+                </div>
+                <div className="grid flex-1 content-start gap-4">
+                  {options.map((option) => (
+                    <RateOption key={option.title} {...option} />
+                  ))}
+                </div>
+                {code === 'canada' && (
+                  <p className="mt-4 rounded-lg border border-brand/30 bg-brand/10 px-4 py-3 text-[12px] font-semibold leading-relaxed text-ink">
+                    Canadian customs and doorstep fees are additional charges payable in USD.
+                  </p>
+                )}
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.15}>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 rounded-2xl border border-ink/10 bg-mist px-5 py-7 text-center sm:flex-row sm:gap-6 sm:px-8">
+            <h3 className="text-[18px] font-bold">Ready to Ship?</h3>
+            <Button to="/book-shipment" arrow>
+              Book Your Shipment Today.
+            </Button>
           </div>
         </Reveal>
       </div>
@@ -478,10 +640,13 @@ export default function Home() {
       {/* 2 — Explore destinations */}
       <Explore />
 
-      {/* 3 + 4 — What we do & Our services */}
+      {/* 3 — International cargo rates */}
+      <CargoRates />
+
+      {/* 4 + 5 — What we do & Our services */}
       <ServicesSection />
 
-      {/* 5 — How it works */}
+      {/* 6 — How it works */}
       <HowItWorks />
 
       {/* 7 — Why customers ship with us */}

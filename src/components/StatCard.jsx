@@ -4,13 +4,14 @@ export default function StatCard({ value, label, sub, dark = false, delay = 0 })
   return (
     <Reveal delay={delay}>
       <div
-        className={`h-full rounded-2xl border p-6 transition-all duration-300 md:p-7 ${
+        className={`relative h-full overflow-hidden rounded-2xl border p-6 transition-all duration-300 md:p-7 ${
           dark
             ? 'border-white/10 bg-white/[.04] hover:border-brand/50'
             : 'border-ink/10 bg-white shadow-card hover:-translate-y-1 hover:shadow-lift'
         }`}
       >
-        <div className={`h-display text-4xl md:text-5xl ${dark ? 'text-brand' : ''}`}>{value}</div>
+        {!dark && <span className="absolute left-6 top-0 h-1 w-12 rounded-b-full bg-brand" aria-hidden="true" />}
+        <div className={`h-display text-4xl md:text-5xl ${dark ? 'text-brand' : 'text-brand-deep'}`}>{value}</div>
         <div className={`mt-2 font-sans text-[13px] font-semibold ${dark ? 'text-white/80' : 'text-ink'}`}>
           {label}
         </div>
