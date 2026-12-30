@@ -9,6 +9,7 @@ export const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About' },
   { to: '/services', label: 'Services' },
+  { to: '/cargo-rates', label: 'Cargo Rates' },
   { to: '/destinations', label: 'Destinations' },
   { to: '/track', label: 'Track' },
   { to: '/locations', label: 'Locations' },
@@ -167,7 +168,7 @@ export default function Navbar() {
           <Wordmark />
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-4 xl:gap-5 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}

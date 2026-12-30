@@ -11,6 +11,7 @@ import DashboardLayout from './layouts/DashboardLayout.jsx';
 import Spinner from './components/Spinner.jsx';
 
 import Home from './pages/Home.jsx';
+import CargoRates from './pages/CargoRates.jsx';
 import About from './pages/About.jsx';
 import Services from './pages/Services.jsx';
 import Destinations from './pages/Destinations.jsx';
@@ -81,6 +82,7 @@ export default function App() {
               {/* Public website */}
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
+                <Route path="/cargo-rates" element={<CargoRates />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/international-shipping" element={<InternationalShipping />} />

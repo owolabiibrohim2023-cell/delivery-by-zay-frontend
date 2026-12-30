@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PartyPopper } from 'lucide-react';
 import usePageTitle from '../hooks/usePageTitle.js';
@@ -56,14 +56,30 @@ export default function GetQuote() {
     service: serviceFromQuery(params.get('service')),
     carrier: '',
     senderLocation: '',
-    destination: '',
+    destination: params.get('destination') || '',
     weight: '',
-    notes: '',
+    notes: params.get('notes') || '',
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [submitError, setSubmitError] = useState('');
+
+  useEffect(() => {
+    const serviceParam = params.get('service');
+    const destination = params.get('destination');
+    const notes = params.get('notes');
+    if (!serviceParam && !destination && !notes) return;
+
+    setForm((current) => ({
+      ...current,
+      ...(serviceParam
+        ? { service: serviceFromQuery(serviceParam), carrier: '' }
+        : {}),
+      ...(destination ? { destination } : {}),
+      ...(notes ? { notes } : {}),
+    }));
+  }, [params]);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
