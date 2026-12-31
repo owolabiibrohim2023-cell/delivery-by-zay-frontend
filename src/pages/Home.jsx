@@ -242,15 +242,23 @@ function ServicesSection() {
                   <ServiceCardHighlights highlights={highlights} />
                   <div className="flex-1" />
                   <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <Link to={`/services#${s.id}`} className="text-[13.5px] font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">
-                        Learn More
-                      </Link>
+                    <Link to={`/services#${s.id}`} className="text-[13.5px] font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">
+                      Learn More
+                    </Link>
+                    {(s.id === 'air-freight' || s.id === 'ocean-freight') && (
                       <Link
-                        to={`/cargo-rates#${s.id === 'ocean-freight' ? 'uk' : 'all'}`}
+                        to={s.id === 'ocean-freight' ? '/cargo-rates#sea-cargo' : '/cargo-rates#all'}
                         className="text-[13.5px] font-semibold text-brand-deep"
                       >
                         View Cargo Rates →
                       </Link>
+                    )}
+                    <Link
+                      to={`/get-a-quote?service=${encodeURIComponent(s.quoteService || s.title)}`}
+                      className="text-[13.5px] font-semibold text-brand-deep"
+                    >
+                      Request a Quote →
+                    </Link>
                   </div>
                 </article>
               </Reveal>
