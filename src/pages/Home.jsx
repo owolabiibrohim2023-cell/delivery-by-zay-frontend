@@ -93,7 +93,7 @@ function Hero() {
               <span>International Logistics</span>
             </span>
             <h1 className="h-display mt-5 text-4xl sm:text-7xl lg:text-[60px] lg:leading-[1.1]">
-              Connecting Worlds. Delivery{' '}
+              Connecting Worlds. Delivering{' '}
               <span className="text-gold-gradient">Trust.</span>
             </h1>
           </Reveal>
