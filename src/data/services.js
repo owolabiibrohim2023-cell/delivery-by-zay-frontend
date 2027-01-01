@@ -34,7 +34,7 @@ export const SERVICES = [
       },
       {
         label: 'Suitable for',
-        value: 'This service is ideal for shipping lightweight packages and time-sensitive shipments that require fast international delivery.',
+        value: 'This service is ideal for shipping lightweight packages or time-sensitive shipments that require fast international delivery.',
       },
     ],
     quoteService: 'Express Shipping',

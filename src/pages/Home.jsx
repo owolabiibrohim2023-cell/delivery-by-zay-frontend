@@ -239,7 +239,11 @@ function ServicesSection() {
                   </span>
                   <h3 className="mt-5 text-[19px] font-bold leading-snug">{s.title}</h3>
                   <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink/60">{s.body}</p>
-                  <ServiceCardHighlights highlights={highlights} />
+                  <ServiceCardHighlights
+                    highlights={highlights.filter(
+                      ({ label }) => s.id !== 'air-freight' || label !== 'Tracking',
+                    )}
+                  />
                   <div className="flex-1" />
                   <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <Link to={`/services#${s.id}`} className="text-[13.5px] font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">
